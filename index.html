@@ -114,6 +114,7 @@
     content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green);
     animation: pulse 2s ease-out infinite;
   }
+  #working-badge::before { display: none; }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(63,185,80,.45); }
     70% { box-shadow: 0 0 0 7px rgba(63,185,80,0); }
@@ -248,6 +249,7 @@
     <div class="top">
       <h3><a href="/proxy-list/">proxy-list</a></h3>
       <span class="live">live · every 3h</span>
+      <span class="live" id="working-badge" hidden></span>
     </div>
     <p>Free <b>HTTP / SOCKS4 / SOCKS5</b> proxy lists aggregated from 33 public sources —
        <b id="proxy-count-long">601k+</b> unique proxies right now.
@@ -353,6 +355,18 @@ fetch("/proxy-list/output/stats.json", { cache: "no-cache" })
       document.getElementById("proxy-updated").textContent =
         "updated " + ago + " · next refresh within 3h";
     }
+  })
+  .catch(() => {});
+
+// Verified-working count published by the Check Proxies (flx) workflow;
+// badge stays hidden until the first working/stats.json lands.
+fetch("/proxy-list/working/stats.json", { cache: "no-cache" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(w => {
+    if (!w.working_total) return;
+    const badge = document.getElementById("working-badge");
+    badge.textContent = "✓ " + fmt(w.working_total) + " verified working";
+    badge.hidden = false;
   })
   .catch(() => {});
 
