@@ -153,6 +153,10 @@
   }
   .code .prompt { color: var(--green); }
   .code .cmd { color: var(--text); }
+  .preview {
+    width: 100%; height: auto; display: block; border: 1px solid var(--border);
+    border-radius: 10px; margin: 0 0 20px; background: #0d1117;
+  }
   @media (max-width: 700px) { .pair { grid-template-columns: 1fr; } }
 
   .btns { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -301,6 +305,7 @@
     <p>Fast proxy scraper &amp; checker in Rust — <b>HTTP, HTTPS, SOCKS4, SOCKS5</b>,
        with a TUI, GeoIP filtering and anonymity detection.
        It validates the proxy-list above after every refresh.</p>
+    <img class="preview" src="flx-demo.gif" alt="flx TUI demo" width="1600" height="500" loading="lazy">
     <div class="code"><span class="prompt">$</span> <span class="cmd">flx find SOCKS5 --file socks5.txt -l 20</span></div>
     <div class="btns">
       <a class="btn primary" href="https://github.com/mzyui/flx">Get flx</a>
